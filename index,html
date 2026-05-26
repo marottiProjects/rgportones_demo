@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RG Portones & Automatización – La Plata</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --negro: #0a0a0a;
+    --gris-oscuro: #141414;
+    --gris-medio: #1e1e1e;
+    --gris-borde: #2e2e2e;
+    --acento: #b8000a;
+    --acento-suave: #8a0008;
+    --blanco: #f0ece4;
+    --blanco-suave: #a09a90;
+    --fuente-display: 'Bebas Neue', sans-serif;
+    --fuente-body: 'Barlow', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: var(--fuente-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gris-borde);
+  }
+
+  .nav-logo {
+    font-family: var(--fuente-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--blanco);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--acento); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blanco-suave);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--blanco); }
+
+  .nav-cta {
+    background: var(--acento);
+    color: var(--blanco) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: var(--acento-suave); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(184,0,10,0.08) 0%, transparent 50%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.015) 30px,
+        rgba(255,255,255,0.015) 31px
+      );
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 55%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--acento) 30%, var(--acento) 70%, transparent);
+    opacity: 0.25;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 680px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: var(--fuente-display);
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--blanco);
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--acento);
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--blanco-suave);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--acento);
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--acento-suave); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--gris-borde);
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--blanco-suave); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gris-borde);
+  }
+
+  .stat-num {
+    font-family: var(--fuente-display);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--blanco);
+  }
+
+  .stat-num span { color: var(--acento); }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blanco-suave);
+    margin-top: 0.3rem;
+  }
+
+  /* ── SECCIONES GENERALES ── */
+  section { padding: 5rem 2.5rem; }
+
+  .section-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: var(--fuente-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--blanco-suave);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--acento);
+    margin: 1.5rem 0;
+  }
+
+  /* ── SERVICIOS ── */
+  #servicios { background: var(--gris-oscuro); }
+
+  .servicios-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+    align-items: end;
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--gris-borde);
+    border: 1px solid var(--gris-borde);
+  }
+
+  .servicio-card {
+    background: var(--gris-medio);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .servicio-card:hover { background: #222; }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--acento);
+    transition: height 0.3s ease;
+  }
+
+  .servicio-card:hover::before { height: 100%; }
+
+  .servicio-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .servicio-nombre {
+    font-family: var(--fuente-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+  }
+
+  .servicio-desc {
+    font-size: 0.88rem;
+    color: var(--blanco-suave);
+    line-height: 1.6;
+  }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: var(--negro); }
+
+  .portfolio-header { margin-bottom: 3rem; }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gris-borde);
+    margin-bottom: 2rem;
+  }
+
+  .portfolio-item {
+    aspect-ratio: 4/3;
+    background: var(--gris-medio);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .portfolio-item:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+  }
+
+  .portfolio-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    color: var(--gris-borde);
+    text-align: center;
+    padding: 1rem;
+    transition: color 0.2s;
+  }
+
+  .portfolio-item:hover .portfolio-placeholder { color: var(--blanco-suave); }
+
+  .ph-icon { font-size: 2.5rem; }
+
+  .ph-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(184,0,10,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+  .overlay-text {
+    font-family: var(--fuente-display);
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--blanco);
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* ── PROCESO ── */
+  #proceso { background: var(--gris-oscuro); }
+
+  .proceso-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .proceso-step {
+    padding: 2rem 1.5rem;
+    position: relative;
+    border-left: 1px solid var(--gris-borde);
+  }
+
+  .proceso-step:first-child { border-left: none; }
+
+  .step-num {
+    font-family: var(--fuente-display);
+    font-size: 3.5rem;
+    color: var(--gris-borde);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-titulo {
+    font-family: var(--fuente-display);
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+    color: var(--blanco);
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--blanco-suave);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACTO ── */
+  #contacto { background: var(--negro); }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .contacto-info h3 {
+    font-family: var(--fuente-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    color: var(--blanco);
+  }
+
+  .info-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    font-size: 1.3rem;
+    color: var(--acento);
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+  }
+
+  .info-text {
+    font-size: 0.95rem;
+    color: var(--blanco-suave);
+    line-height: 1.5;
+  }
+
+  .info-text strong {
+    display: block;
+    color: var(--blanco);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .info-text a {
+    color: var(--blanco-suave);
+    text-decoration: none;
+  }
+
+  .info-text a:hover { color: var(--blanco); }
+
+  .redes {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .red-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--gris-borde);
+    color: var(--blanco-suave);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .red-btn:hover {
+    border-color: var(--blanco-suave);
+    color: var(--blanco);
+  }
+
+  /* FORMULARIO */
+  .form-grupo {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-grupo label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blanco-suave);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-grupo input,
+  .form-grupo select,
+  .form-grupo textarea {
+    width: 100%;
+    background: var(--gris-medio);
+    border: 1px solid var(--gris-borde);
+    color: var(--blanco);
+    font-family: var(--fuente-body);
+    font-size: 0.95rem;
+    font-weight: 300;
+    padding: 0.8rem 1rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-grupo select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a09a90' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .form-grupo select option { background: var(--gris-oscuro); }
+
+  .form-grupo input:focus,
+  .form-grupo select:focus,
+  .form-grupo textarea:focus {
+    border-color: var(--acento);
+  }
+
+  .form-grupo textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--acento);
+    color: var(--blanco);
+    border: none;
+    font-family: var(--fuente-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--acento-suave); }
+
+  /* WHATSAPP FLOTANTE */
+  .wsp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+
+  .wsp-float:hover { transform: scale(1.1); }
+
+  .wsp-float svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gris-oscuro);
+    border-top: 1px solid var(--gris-borde);
+    padding: 2.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--fuente-display);
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--blanco);
+  }
+
+  .footer-logo span { color: var(--acento); }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--blanco-suave);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.2rem 3rem; }
+    .hero-stats { gap: 2rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .servicios-header { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-item:first-child { grid-column: span 2; }
+    .contacto-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo" style="display:flex;align-items:center;gap:0.7rem;">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="42" height="42" style="flex-shrink:0;">
+      <defs>
+        <pattern id="dn" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse"><polygon points="6,0 12,6 6,12 0,6" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="0.8"/></pattern>
+        <radialGradient id="pg" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#555"/><stop offset="50%" stop-color="#222"/><stop offset="100%" stop-color="#111"/></radialGradient>
+        <radialGradient id="rg2" cx="50%" cy="50%" r="50%"><stop offset="60%" stop-color="transparent"/><stop offset="80%" stop-color="#444"/><stop offset="100%" stop-color="#888"/></radialGradient>
+        <linearGradient id="sR" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e0e0e0"/><stop offset="30%" stop-color="#fff"/><stop offset="60%" stop-color="#aaa"/><stop offset="100%" stop-color="#ccc"/></linearGradient>
+        <linearGradient id="sG" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0e0e0"/><stop offset="30%" stop-color="#fff"/><stop offset="60%" stop-color="#aaa"/><stop offset="100%" stop-color="#ccc"/></linearGradient>
+        <filter id="ls"><feDropShadow dx="1.5" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.8"/></filter>
+        <clipPath id="cl"><circle cx="100" cy="100" r="90"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#666" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="91" fill="url(#pg)"/>
+      <circle cx="100" cy="100" r="91" fill="url(#dn)" clip-path="url(#cl)" opacity="0.55"/>
+      <circle cx="100" cy="100" r="91" fill="none" stroke="#555" stroke-width="2.5"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+      <g filter="url(#ls)"><text x="28" y="128" font-family="Georgia,'Times New Roman',serif" font-size="105" font-weight="bold" font-style="italic" fill="url(#sR)" clip-path="url(#cl)" letter-spacing="-4">R</text></g>
+      <g filter="url(#ls)"><text x="88" y="128" font-family="Georgia,'Times New Roman',serif" font-size="105" font-weight="bold" font-style="italic" fill="url(#sG)" clip-path="url(#cl)" letter-spacing="-4">G</text></g>
+      <circle cx="100" cy="100" r="91" fill="url(#rg2)" opacity="0.3"/>
+    </svg>
+    <span style="color:var(--blanco);font-family:var(--fuente-display);font-size:1.4rem;letter-spacing:0.08em;">RG <span style="color:var(--acento);">Portones</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portfolio">Trabajos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto" class="nav-cta">Consultá</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="120" height="120" style="display:block;margin-bottom:1.8rem;">
+      <defs>
+        <pattern id="dn2" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse"><polygon points="6,0 12,6 6,12 0,6" fill="#2a2a2a" stroke="#3d3d3d" stroke-width="0.8"/></pattern>
+        <radialGradient id="pg2" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#555"/><stop offset="50%" stop-color="#222"/><stop offset="100%" stop-color="#111"/></radialGradient>
+        <radialGradient id="rg3" cx="50%" cy="50%" r="50%"><stop offset="60%" stop-color="transparent"/><stop offset="80%" stop-color="#444"/><stop offset="100%" stop-color="#888"/></radialGradient>
+        <linearGradient id="sR2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e0e0e0"/><stop offset="30%" stop-color="#fff"/><stop offset="60%" stop-color="#aaa"/><stop offset="100%" stop-color="#ccc"/></linearGradient>
+        <linearGradient id="sG2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0e0e0"/><stop offset="30%" stop-color="#fff"/><stop offset="60%" stop-color="#aaa"/><stop offset="100%" stop-color="#ccc"/></linearGradient>
+        <filter id="ls2"><feDropShadow dx="1.5" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.8"/></filter>
+        <clipPath id="cl2"><circle cx="100" cy="100" r="90"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#666" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="91" fill="url(#pg2)"/>
+      <circle cx="100" cy="100" r="91" fill="url(#dn2)" clip-path="url(#cl2)" opacity="0.55"/>
+      <circle cx="100" cy="100" r="91" fill="none" stroke="#555" stroke-width="2.5"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+      <g filter="url(#ls2)"><text x="28" y="128" font-family="Georgia,'Times New Roman',serif" font-size="105" font-weight="bold" font-style="italic" fill="url(#sR2)" clip-path="url(#cl2)" letter-spacing="-4">R</text></g>
+      <g filter="url(#ls2)"><text x="88" y="128" font-family="Georgia,'Times New Roman',serif" font-size="105" font-weight="bold" font-style="italic" fill="url(#sG2)" clip-path="url(#cl2)" letter-spacing="-4">G</text></g>
+      <circle cx="100" cy="100" r="91" fill="url(#rg3)" opacity="0.3"/>
+    </svg>
+    <p class="hero-eyebrow">La Plata, Buenos Aires</p>
+    <h1 class="hero-title">
+      Portones<br>
+      & <em>Automatización</em><br>
+      a medida
+    </h1>
+    <p class="hero-desc">
+      Fabricamos, instalamos y automatizamos portones, puertas y rejas con diseño personalizado. 
+      Corte plasma CNC, herrería de alta calidad y servicio de mantenimiento.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        📋 Pedí tu presupuesto
+      </a>
+      <a href="#servicios" class="btn-secondary">
+        Ver servicios
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15<span>+</span></div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div>
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Trabajos realizados</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Fabricación propia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-header">
+    <div>
+      <p class="section-tag">Lo que hacemos</p>
+      <h2 class="section-title">Nuestros<br>servicios</h2>
+      <div class="divider"></div>
+    </div>
+    <p class="section-sub">
+      Desde la fabricación hasta la automatización, trabajamos con materiales de primera calidad y terminaciones impecables.
+    </p>
+  </div>
+
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <span class="servicio-icon">🚪</span>
+      <h3 class="servicio-nombre">Portones</h3>
+      <p class="servicio-desc">Corredizos, levadizos y pivotantes. Diseño estándar o personalizado según medidas y estética del cliente.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">⚙️</span>
+      <h3 class="servicio-nombre">Automatización</h3>
+      <p class="servicio-desc">Instalación de motores para portones existentes o nuevos. Control remoto, app y sistemas de seguridad.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">✂️</span>
+      <h3 class="servicio-nombre">Corte CNC / Plasma</h3>
+      <p class="servicio-desc">Diseños decorativos únicos cortados con precisión. Figuras, celosías, letras, números y patrones personalizados.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🔒</span>
+      <h3 class="servicio-nombre">Rejas & Puertas</h3>
+      <p class="servicio-desc">Rejas de seguridad y puertas de acceso para viviendas, comercios e industrias.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🏠</span>
+      <h3 class="servicio-nombre">Deco Hogar & Jardín</h3>
+      <p class="servicio-desc">Números de casa, letras decorativas, elementos de jardín y detalles artísticos en metal.</p>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🔧</span>
+      <h3 class="servicio-nombre">Reparación & Mantenimiento</h3>
+      <p class="servicio-desc">Service de motores, ajuste de guías, pintura y reparación de estructuras metálicas existentes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <p class="section-tag">Galería</p>
+    <h2 class="section-title">Nuestros trabajos</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Cada trabajo es único. Mirá algunos de nuestros proyectos realizados.</p>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="ph-icon">🖼️</div>
+        <div class="ph-label">Portón corredizo – foto destacada</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">Portón Corredizo<br>Diseño Industrial</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="ph-icon">🖼️</div>
+        <div class="ph-label">Diseño CNC</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">Corte Plasma<br>Diseño Decorativo</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="ph-icon">🖼️</div>
+        <div class="ph-label">Portón levadizo</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">Portón Levadizo<br>Motor Incluido</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="ph-icon">🖼️</div>
+        <div class="ph-label">Reja de seguridad</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">Rejas<br>Medida Exacta</div>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-placeholder">
+        <div class="ph-icon">🖼️</div>
+        <div class="ph-label">Números y deco</div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="overlay-text">Números de Casa<br>Corte CNC</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 1.5rem;">
+    <a href="https://www.instagram.com/rgautomatizacion" target="_blank" class="btn-secondary">
+      📷 Ver más en Instagram
+    </a>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <p class="section-tag">Cómo trabajamos</p>
+  <h2 class="section-title">Del presupuesto<br>a la instalación</h2>
+  <div class="divider"></div>
+
+  <div class="proceso-grid">
+    <div class="proceso-step">
+      <div class="step-num">01</div>
+      <div class="step-titulo">Consulta</div>
+      <p class="step-desc">Nos contactás por WhatsApp, teléfono o formulario. Describís qué necesitás y tomamos medidas si hace falta.</p>
+    </div>
+    <div class="proceso-step">
+      <div class="step-num">02</div>
+      <div class="step-titulo">Presupuesto</div>
+      <p class="step-desc">En pocas horas te enviamos un presupuesto detallado sin compromiso, con materiales, plazo y precio final.</p>
+    </div>
+    <div class="proceso-step">
+      <div class="step-num">03</div>
+      <div class="step-titulo">Fabricación</div>
+      <p class="step-desc">Fabricamos en nuestro taller en La Plata con materiales de calidad. Seguimiento en todo momento.</p>
+    </div>
+    <div class="proceso-step">
+      <div class="step-num">04</div>
+      <div class="step-titulo">Instalación</div>
+      <p class="step-desc">Nuestro equipo realiza la instalación y puesta en marcha. Garantía en materiales y mano de obra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-tag">Contacto</p>
+  <h2 class="section-title">Pedí tu<br>presupuesto</h2>
+  <div class="divider"></div>
+
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <h3>Estamos en La Plata</h3>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <strong>Dirección</strong>
+          74 N°2229 e/139 y 140, La Plata<br>Buenos Aires, Argentina
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <strong>Teléfonos</strong>
+          <a href="tel:+5492214111388">221 411-1388</a><br>
+          <a href="tel:+5492214116773">221 411-6773</a>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text">
+          <strong>Horario de atención</strong>
+          Lunes a Viernes: 9:00 a 17:00 hs
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">💬</div>
+        <div class="info-text">
+          <strong>WhatsApp</strong>
+          <a href="https://wa.me/5492214111388" target="_blank">Escribinos directo al WhatsApp →</a>
+        </div>
+      </div>
+
+      <div class="redes">
+        <a href="https://www.instagram.com/rgautomatizacion" target="_blank" class="red-btn">
+          📸 Instagram
+        </a>
+        <a href="https://www.tiktok.com/@roquelina.ale" target="_blank" class="red-btn">
+          🎵 TikTok
+        </a>
+      </div>
+    </div>
+
+    <div class="contacto-form">
+      <form onsubmit="enviarFormulario(event)">
+        <div class="form-grupo">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-grupo">
+          <label>Teléfono / WhatsApp</label>
+          <input type="tel" placeholder="Ej: 221 000-0000" required>
+        </div>
+        <div class="form-grupo">
+          <label>Servicio que necesitás</label>
+          <select required>
+            <option value="" disabled selected>Seleccioná una opción</option>
+            <option>Portón corredizo</option>
+            <option>Portón levadizo</option>
+            <option>Portón pivotante</option>
+            <option>Automatización de portón existente</option>
+            <option>Reja / Puerta</option>
+            <option>Corte CNC / Diseño decorativo</option>
+            <option>Números o letras de casa</option>
+            <option>Reparación / Mantenimiento</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-grupo">
+          <label>Descripción del trabajo</label>
+          <textarea placeholder="Contanos qué necesitás, medidas aproximadas, si tenés fotos del lugar, etc."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Enviar consulta por WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RG<span> Portones</span> & Automatización</div>
+  <div class="footer-copy">74 N°2229, La Plata · Lun–Vie 9–17h · rgportones.com.ar</div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/5492214111388" target="_blank" class="wsp-float" title="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+function enviarFormulario(e) {
+  e.preventDefault();
+  const form = e.target;
+  const nombre = form[0].value;
+  const tel = form[1].value;
+  const servicio = form[2].value;
+  const desc = form[3].value;
+  const msg = encodeURIComponent(
+    `Hola RG Portones! 👋\n\n` +
+    `*Nombre:* ${nombre}\n` +
+    `*Teléfono:* ${tel}\n` +
+    `*Servicio:* ${servicio}\n` +
+    `*Descripción:* ${desc}`
+  );
+  window.open(`https://wa.me/5492214111388?text=${msg}`, '_blank');
+}
+</script>
+
+</body>
+</html>
